@@ -25,6 +25,8 @@ public class TransactionServiceImpl implements TransactionService {
     private final CompanyRepository companyRepository;
 
     @Override
+
+    
     public Transaction createTransaction(TransactionRequest request) {
 
         Account account = accountRepository.findById(request.getAccountId())
@@ -39,7 +41,7 @@ public class TransactionServiceImpl implements TransactionService {
             throw new IllegalArgumentException(
                     "Account does not belong to the selected company");
         }
-
+        
         BigDecimal currentBalance = account.getCurrentBalance() != null
                 ? account.getCurrentBalance()
                 : BigDecimal.ZERO;

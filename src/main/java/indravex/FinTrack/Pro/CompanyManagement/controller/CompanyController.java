@@ -27,6 +27,8 @@ public class CompanyController {
                 new ApiResponse<>(true, "Company added successfully", company);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+
+
     }
 
     @GetMapping

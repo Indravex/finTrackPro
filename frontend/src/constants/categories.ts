@@ -1,0 +1,68 @@
+import type { Category } from '../types';
+
+export const DEFAULT_CATEGORIES: Category[] = [
+  {
+    id: 'cat-inc-1',
+    name: 'Sales — Invoice',
+    type: 'income',
+    icon: 'Briefcase',
+    color: '#10b981',
+    description: 'Direct sales revenue and customer invoice payments',
+  },
+  {
+    id: 'cat-inc-2',
+    name: 'Consulting & Advisory Retainer',
+    type: 'income',
+    icon: 'TrendingUp',
+    color: '#059669',
+    description: 'Corporate advisory, contracts and consulting',
+  },
+  {
+    id: 'cat-inc-3',
+    name: 'Product AMC & Licensing',
+    type: 'income',
+    icon: 'Code',
+    color: '#047857',
+    description: 'Annual maintenance contracts and software subscriptions',
+  },
+  {
+    id: 'cat-exp-1',
+    name: 'Material & Vendor Supplies',
+    type: 'expense',
+    icon: 'Server',
+    color: '#ef4444',
+    description: 'Raw materials, procurement and hardware logistics',
+  },
+  {
+    id: 'cat-exp-2',
+    name: 'Staff Salaries & Wages',
+    type: 'expense',
+    icon: 'Users',
+    color: '#dc2626',
+    description: 'Salaries, payroll processing, and benefits',
+  },
+  {
+    id: 'cat-exp-3',
+    name: 'Office Rent & Facilities',
+    type: 'expense',
+    icon: 'Building2',
+    color: '#b91c1c',
+    description: 'Office rent, maintenance and facilities',
+  },
+  {
+    id: 'cat-exp-4',
+    name: 'Software, Cloud & Subscriptions',
+    type: 'expense',
+    icon: 'Laptop',
+    color: '#ea580c',
+    description: 'Cloud hosting, SaaS tools, and telecom',
+  },
+  {
+    id: 'cat-exp-5',
+    name: 'Electricity & Utilities',
+    type: 'expense',
+    icon: 'Zap',
+    color: '#c2410c',
+    description: 'Electricity and municipal utilities',
+  },
+];

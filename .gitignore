@@ -43,3 +43,6 @@ target/
 .env
 .env.*
 !.env.example
+
+# Vite cache
+.vite/

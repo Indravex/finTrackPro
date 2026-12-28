@@ -31,3 +31,15 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Frontend dependencies and build files
+node_modules/
+frontend/dist/
+
+# Backend build files
+target/
+
+# Environment and secret files
+.env
+.env.*
+!.env.example

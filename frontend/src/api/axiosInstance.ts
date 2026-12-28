@@ -100,8 +100,11 @@ export function extractApiError(error: unknown): NormalizedApiError {
 
     let message = 'Request failed.';
     let validationErrors: string[] | undefined;
+    const isDataObject = data !== null && typeof data === 'object';
 
-    if (status === 400 && data && 'errors' in data && Array.isArray(data.errors)) {
+    if (typeof data === 'string' && data.trim()) {
+      message = cleanBackendMessage(data);
+    } else if (status === 400 && isDataObject && 'errors' in data && Array.isArray(data.errors)) {
       validationErrors = data.errors;
       message =
         data.errors.length > 0
@@ -109,16 +112,16 @@ export function extractApiError(error: unknown): NormalizedApiError {
           : data.message || 'Validation failed.';
     } else if (status === 401) {
       message =
-        (data && 'message' in data && data.message) ||
+        (isDataObject && 'message' in data && data.message) ||
         'Session expired or unauthorized. Please sign in again.';
     } else if (status === 403) {
       message =
-        (data && 'message' in data && data.message) ||
+        (isDataObject && 'message' in data && data.message) ||
         'You do not have permission to perform this action.';
     } else if (status === 500) {
-      const rawMsg = data && 'message' in data ? data.message : undefined;
+      const rawMsg = isDataObject && 'message' in data ? data.message : undefined;
       message = cleanBackendMessage(rawMsg);
-    } else if (data && 'message' in data && data.message) {
+    } else if (isDataObject && 'message' in data && data.message) {
       message = cleanBackendMessage(data.message);
     }
 
